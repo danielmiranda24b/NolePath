@@ -1,0 +1,151 @@
+Prototype Website Build Prompt (FSU Internship AI Coach)
+Build a clickable prototype website for Florida State University Career Center called “Nole Internship AI Coach”. This is a design sprint prototype: features must look real but can be static/faked where needed.
+1) Core goals
+Create a site that demonstrates 3 “AI agent” capabilities:
+Skill Matching Agent: compares student profile + resume (fake) to jobs and returns a Compatibility Score and a “why” breakdown (matched skills, missing skills, recommended next steps).
+Coaching Agent (Chatbot): interactive chat UI that helps students:
+find internships
+decide what to apply to
+improve resume bullets
+build a learning plan and application plan
+Job Scraper Agent: a “Refresh Jobs” experience that appears to pull from:
+“Web sources”
+“Nole Network”
+But in this prototype it uses static JSON and a loading animation.
+2) User persona (fake profile)
+Use a fake logged-in student profile:
+Name: Maya Rodriguez
+School: Florida State University
+Major: Computer Science (Junior)
+Interests: Front-End / Full-Stack internships, AI-adjacent products
+Skills: JavaScript, React, HTML/CSS, Python, Git, basic SQL
+Experience: Women in CS club, 1 class project (web app), part-time job
+Profile photo: use a generic avatar placeholder (no real person)
+Include a Login/Logout button in the top right that is non-functional (prototype only). Clicking can show a toast like “Prototype: auth disabled.”
+3) Pages / navigation (must implement)
+Top nav: Dashboard, Jobs, Coach, Resume, Checklist, Mentors, Walkthrough
+A) Landing (/)
+Short value prop: “Find internships faster with AI coaching, skill matching, and a unified job feed.”
+Button: “Enter Prototype” → goes to Dashboard
+Note somewhere small: “Design Sprint Prototype (static data).”
+B) Dashboard (/dashboard)
+Show a quick overview:
+Greeting: “Hi Maya 👋”
+“Your focus track”: Front-End SWE Intern
+Cards:
+Top Matches (3 jobs)
+Today’s Checklist (3 items + progress %)
+Coach Tip of the Day (short AI-style tip)
+A “Refresh Jobs” button with spinner animation (fake).
+C) Jobs Feed (/jobs)
+Search + filters (Location, Remote, Paid, Role type)
+List of 10–15 static job cards. Each card shows:
+title, company, location, source tag (“Web”, “Nole Network”)
+compatibility score (0–100)
+quick reasons: “Strong React match; missing Docker”
+Clicking a job opens /jobs/:id
+D) Job Detail (/jobs/:id)
+Must include:
+Job description (static)
+Compatibility Score meter + breakdown:
+Skills match (list of matched skills)
+Missing skills (list)
+ATS keyword coverage (list of keywords found/not found)
+Buttons:
+“Improve my match” → adds suggested items to Checklist
+“Ask Coach about this job” → deep-links to chat with this job context
+E) Coach Chat (/coach)
+Chat UI (messages, input box, send)
+Include quick action chips:
+“Find roles like this”
+“Improve my resume bullet”
+“Build a 2-week plan”
+“Mock interview questions”
+Responses can be mocked but must feel contextual.
+The coach must behave like a Career Center assistant:
+structured answers
+actionable steps
+resource suggestions
+When a job is selected, show “Context: [Job Title]” header.
+F) Checklist (/checklist)
+Checklist is the core “progress engine.”
+Must support:
+categories: Skills, Resume, Networking, Applications, Interview Prep
+progress bar (0–100%)
+“Add item” button (non-functional OK)
+Preload 10–15 tasks tailored to Maya + Front-End track.
+Items suggested by chat should appear visually as “Suggested by Coach” (badge).
+Example tasks:
+“Tailor resume to Front-End Intern roles”
+“Add 2 React projects to portfolio”
+“Practice 10 JS interview questions”
+“Complete a SQL basics module”
+“Reach out to 2 alumni mentors”
+“Apply to 5 internships this week”
+G) Resume Tools (/resume)
+Two panels:
+ATS Strength
+Score meter (0–100)
+Explanation of what’s missing (keywords, formatting issues)
+Tailor Resume to Job
+Dropdown to select job from the list
+Show “Before bullets” and “After bullets” (tailored)
+Show keyword list to add
+All can be static outputs, but should look AI-generated.
+H) Mentors (/mentors)
+Static list of 6–10 alumni mentors (fake)
+Each has:
+name, graduation year, company, role, tags
+“Why matched” explanation (short)
+“Draft outreach message” button (opens modal with a prewritten message)
+Note: “Mentor data shown is demo-only.”
+I) Agent Walkthrough (/walkthrough)
+A step-by-step “agent mode” page:
+Collected your profile
+Aggregated jobs (Web + Nole Network)
+Ranked matches with compatibility scoring
+Identified skill gaps
+Generated checklist plan
+Tailored resume & ATS improvements
+Suggested mentors + outreach draft
+Each step has expandable “View Output” sections.
+4) Fake job scraper requirements (static but believable)
+Create a static dataset with mixed sources:
+8 “Web” jobs
+4 “Nole Network” jobs
+Each job includes:
+title, company, location, remote boolean
+source (“Web” or “Nole Network”)
+description
+required skills keywords array
+preferred skills array
+The “Refresh Jobs” button should:
+show loading state (2 seconds)
+then reorder jobs or swap to another predefined dataset version.
+5) Compatibility scoring behavior (prototype logic)
+Display a score for each job with explanation.
+Use a simple rule-based approach:
+start at 50
++5 per matched required skill (cap +30)
++3 per matched preferred skill (cap +15)
+−5 per missing key requirement (cap −30)
+Clamp score 0–100
+Also show:
+“Matched skills”
+“Missing skills”
+“Recommended next steps” (2–4 items)
+6) Visual + UX requirements
+FSU-themed but subtle (garnet/gold accents) without using official trademarks heavily.
+Modern UI: cards, clean typography, mobile responsive.
+Use badges for “Web” vs “Nole Network”.
+Use a “Prototype” label in the navbar.
+Include non-functional Login/Logout button with tooltip “Prototype only”.
+7) Content/Copy tone (important)
+Helpful, Career Center voice, not overly casual.
+Concrete action steps.
+Encourage use of FSU resources:
+Career Center advising
+mock interviews
+resume reviews
+career fairs
+Handshake/Nole Network (as labels only)

@@ -1,0 +1,137 @@
+I need to integrate my AWS Lambda backend with my existing NoleBot frontend. Do NOT remake any existing UI or components - just add the AWS API integration layer and update specific files to connect to real data.
+
+## AWS API Details
+
+API Base URL: https://1fdhytb3jl.execute-api.us-east-1.amazonaws.com/prod
+
+Endpoints:
+- POST /match - Get personalized job matches
+- POST /coach - Get career coaching plan with checklists
+- POST /analyze-gap - Get skill gap analysis
+- POST /tailor-resume - Get resume tailoring suggestions
+- POST /aggregate-jobs - Aggregate all internship listings
+
+## Task 1: Create AWS API Service File
+
+Create a NEW file: `client/src/lib/awsApi.ts`
+```typescript
+const API_BASE_URL = 'https://1fdhytb3jl.execute-api.us-east-1.amazonaws.com/prod';
+
+interface ApiResponse<T> {
+  statusCode: number;
+  body: string;
+}
+
+export const awsApi = {
+  async getJobMatches(userId: string) {
+    const response = await fetch(`${API_BASE_URL}/match`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: userId })
+    });
+    if (!response.ok) throw new Error('Failed to fetch job matches');
+    const data: ApiResponse<any> = await response.json();
+    return JSON.parse(data.body);
+  },
+
+  async getCareerCoaching(userId: string, question?: string) {
+    const response = await fetch(`${API_BASE_URL}/coach`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        user_id: userId,
+        question: question || 'What should I do to achieve my career goals?'
+      })
+    });
+    if (!response.ok) throw new Error('Failed to fetch coaching plan');
+    const data: ApiResponse<any> = await response.json();
+    return JSON.parse(data.body);
+  },
+
+  async getGapAnalysis(userId: string) {
+    const response = await fetch(`${API_BASE_URL}/analyze-gap`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: userId })
+    });
+    if (!response.ok) throw new Error('Failed to fetch gap analysis');
+    const data: ApiResponse<any> = await response.json();
+    return JSON.parse(data.body);
+  },
+
+  async tailorResume(studentName: string, resumeFile: string, jobId: string) {
+    const response = await fetch(`${API_BASE_URL}/tailor-resume`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ student_name: studentName, resume_file: resumeFile, job_id: jobId })
+    });
+    if (!response.ok) throw new Error('Failed to tailor resume');
+    const data: ApiResponse<any> = await response.json();
+    return JSON.parse(data.body);
+  },
+
+  async aggregateJobs() {
+    const response = await fetch(`${API_BASE_URL}/aggregate-jobs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    if (!response.ok) throw new Error('Failed to aggregate jobs');
+    const data: ApiResponse<any> = await response.json();
+    return JSON.parse(data.body);
+  }
+};
+```
+
+## Task 2: Update Checklist Page
+
+In `client/src/pages/checklist.tsx`:
+
+1. Add import at top: `import { awsApi } from '@/lib/awsApi';`
+2. Add state for loading real data from AWS Lambda
+3. Replace static checklist data with data from `awsApi.getCareerCoaching('user_12345')`
+4. Keep ALL existing UI, styling, FSU branding, progress bars, and localStorage persistence
+5. The checklist should load from Lambda on mount, but fall back to existing mock data if API fails
+6. Add a "Refresh from AI Coach" button at bottom that calls the API again
+
+## Task 3: Update Dashboard Page
+
+In `client/src/pages/dashboard.tsx`:
+
+1. Add import: `import { awsApi } from '@/lib/awsApi';`
+2. In the "Top Job Matches" section, replace static job data with real matches from `awsApi.getJobMatches('user_12345')`
+3. Display top 3 matches with their match_score, title, and match_reasons
+4. Keep ALL existing dashboard UI, cards, progress tracking, and FSU styling
+
+## Task 4: Update Coach Page
+
+In `client/src/pages/coach.tsx`:
+
+1. Add import: `import { awsApi } from '@/lib/awsApi';`
+2. When user sends a message, call `awsApi.getCareerCoaching('user_12345', userMessage)`
+3. Display the coaching_plan response in the chat
+4. Keep existing chat UI, message persistence, and quick action chips
+5. Parse short_term_checklist and long_term_checklist from response and display as formatted messages
+
+## Task 5: Update Resume Page
+
+In `client/src/pages/resume.tsx`:
+
+1. Add import: `import { awsApi } from '@/lib/awsApi';`
+2. Add button "Get AI Resume Analysis"
+3. When clicked, call `awsApi.tailorResume('Maya Rodriguez', 'Resume1.pdf', 'AI_Security')`
+4. Display analysis.improvement_suggestions and analysis.match_score
+5. Keep existing ATS score UI and resume review styling
+
+## Important Rules:
+
+- DO NOT change any existing UI components, styling, colors, or layouts
+- DO NOT remove FSU garnet (#782F40) or gold (#CEB888) branding
+- DO NOT change the sidebar, header, or navigation
+- KEEP all localStorage functionality
+- KEEP all existing mock data as fallback if API fails
+- ADD loading states when fetching from AWS
+- ADD error handling with user-friendly messages
+- The user ID should be 'user_12345' for all API calls (this maps to the profile in S3)
+
+Test after each file update to ensure the UI still looks exactly the same, just with real AWS Lambda data powering it.

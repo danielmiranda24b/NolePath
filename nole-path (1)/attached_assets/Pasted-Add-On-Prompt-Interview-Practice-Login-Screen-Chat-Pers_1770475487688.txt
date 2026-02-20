@@ -1,0 +1,103 @@
+Add-On Prompt: Interview Practice + Login Screen + Chat Persistence
+Enhance the existing “Nole Internship AI Coach” design-sprint prototype with these features:
+1) Interview Practice Module (new page + integrations)
+Add a new top-nav item: Interview (/interview).
+Purpose: Help the student practice technical + behavioral interview questions tailored to the job they are targeting (selected job context).
+Requirements
+The Interview page must support:
+Select Job Context
+Dropdown (or deep-link) to choose one of the jobs from /jobs.
+Show “Interview Pack for: [Job Title] – [Company]”.
+Two Tabs
+Technical Questions
+Behavioral Questions
+Question Generator (prototype)
+Use static templates, but questions must appear job-specific by referencing:
+role type (Front-End / Full-Stack / Data / etc.)
+required skills from the job’s keywords array
+common internship competencies
+Practice Flow
+Display one question at a time with:
+“Start” / “Next question” buttons
+a text area for the user’s answer (no real scoring required)
+optional “I’m stuck” hint button
+“Show strong example answer” toggle (prototype content)
+Feedback Panel (prototype)
+After the user types an answer and clicks “Get feedback”:
+Provide bullet feedback like:
+clarity, structure, specificity, STAR format (behavioral)
+correctness, edge cases, complexity, tradeoffs (technical)
+Provide a “Suggested improved answer” block.
+All feedback can be static/mocked but should look AI-generated.
+Checklist Integration
+Buttons that add checklist items:
+“Add 10 technical questions practice”
+“Add 3 STAR stories”
+“Mock interview with Career Center”
+Mark these tasks with “Suggested by Coach”.
+Example Technical Question Types (vary by job keywords)
+JavaScript fundamentals, React component patterns, async/await, DOM, debugging, API calls
+System design-lite: “How would you structure a small React app?”
+Problem-solving: easy algorithm question
+Portfolio discussion: “Walk me through your project architecture”
+Example Behavioral Question Types
+STAR prompts: conflict, leadership, ambiguity, failure, teamwork
+“Why this company/role?”, “Tell me about yourself”, “Strengths/weaknesses”
+Internship-specific: learning quickly, receiving feedback, prioritization
+2) Login Screen + Questionnaire Summary (“The Login”)
+Add a new route: /login. This is a prototype login that does not authenticate, but simulates a real onboarding entry point.
+Login Page Layout
+Left panel: “Nole Internship AI Coach” branding and short description
+Right panel: “The Login” card with two sections:
+A) Basic login inputs (prototype only)
+Email input (placeholder)
+Password input (placeholder)
+Button: “Log in”
+When clicked:
+Navigate to /dashboard
+Show toast: “Prototype login: no authentication.”
+B) Intake Questionnaire (must exist on login or immediately after login)
+Capture the following fields:
+Name
+Major + year
+Career goals (free text + dropdown track)
+Skills (tag input)
+Need sponsorship? (Yes/No)
+Resume upload (file input, prototype only)
+Optional: industries / location preference / remote preference
+“Show what the user inputted”
+After submission, the site must display a Profile Summary panel (on /dashboard and/or /profile) showing:
+The exact questionnaire fields the user entered
+Resume upload filename (not parsed)
+Sponsorship requirement
+Skills list
+Career goals text
+This summary should be clearly visible and used to drive UI messaging (“Because you want Front-End roles…”).
+3) Chat History Persistence (until logout/refresh)
+Currently chat resets between pages. Fix so that chat history persists across navigation within a session and only resets when:
+the user clicks Logout
+the browser is refreshed (acceptable), OR optionally persist even through refresh
+Implementation requirement (prototype-friendly)
+Store chat messages in in-memory global state (React context/store) OR sessionStorage.
+Minimum behavior:
+navigating between /coach, /jobs/:id, /dashboard keeps the chat history intact
+when clicking “Logout”, clear chat history + clear questionnaire state and route to /login
+If using sessionStorage:
+keep messages until refresh/end session
+on logout: clear sessionStorage keys for chat/profile
+UX requirements
+In the Coach page header show:
+“Session Active: Chat saved until logout”
+Add a small “Clear chat” button (optional) that clears messages without logging out.
+4) New/Updated Navigation
+Top nav should include:
+Dashboard, Jobs, Coach, Interview, Resume, Checklist, Mentors, Walkthrough
+Top right:
+“Maya Rodriguez” (or name from questionnaire)
+Logout button (prototype) clears session state and returns to /login
+5) Output Expectations
+Update the build output to include:
+New /login page with questionnaire capture and summary display
+New /interview page with job-context question packs
+Persistent chat history across pages (session-scoped)
+Clear local run instructions
